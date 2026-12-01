@@ -49,7 +49,7 @@ export function createSocketLifecycle(render: (target: HTMLElement) => () => voi
     const value = props?.platform;
     if (!value || value.appCode !== 'websocket-chat' || value.contractVersion !== '2.0' ||
         !value.basePath || typeof value.routePath !== 'string' || !['light', 'dark'].includes(value.theme) ||
-        !Array.isArray(value.roles) || !Array.isArray(value.permissions) || !Array.isArray(value.dataGrants) ||
+        !Array.isArray(value.roles) || !Array.isArray(value.permissions) ||
         !Array.isArray(value.menus) || typeof value.onNavigate !== 'function' || typeof value.onNotify !== 'function' ||
         !Number.isFinite(Date.parse(value.expiresAt)) || !Number.isFinite(Date.parse(value.tokenExpiresAt))) {
       throw new Error('websocket-chat requires a valid props.platform authorization context');

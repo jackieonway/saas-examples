@@ -31,7 +31,7 @@ function setup() {
     expiresAt: new Date(Date.now() + 30000).toISOString(), tokenExpiresAt: new Date(Date.now() + 60000).toISOString(),
     user: { id: '019c0000-0000-7000-8000-000000000002', username: 'alice', displayName: 'Alice' },
     tenant: { id: '019c0000-0000-7000-8000-000000000003', code: 'tenant', name: 'Tenant' }, organization: { id: '019c0000-0000-7000-8000-000000000004', name: 'Org', path: '/org' },
-    organizationScopeIds: ['019c0000-0000-7000-8000-000000000004'], roles: [], permissions: [], dataGrants: [], menus: [],
+    organizationScopeIds: ['019c0000-0000-7000-8000-000000000004'], roles: [], permissions: [], menus: [],
     signal: host.signal, onNavigate() {}, onNotify() {},
   };
   let mounts = 0, disposals = 0;

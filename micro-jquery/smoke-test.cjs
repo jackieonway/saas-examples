@@ -64,7 +64,6 @@ function setup() {
     user: { id: '019c0000-0000-7000-8000-000000000002', username: 'admin', displayName: 'Admin' }, tenant: { id: '019c0000-0000-7000-8000-000000000003', code: 'alpha', name: 'Alpha' },
     organization: { id: '019c0000-0000-7000-8000-000000000004', name: 'Organization A', path: '/a' },
     roles: [{ id: '019c0000-0000-7000-8000-000000000006', name: 'Viewer', code: 'viewer' }], permissions: ['ticket:read'],
-    dataGrants: [{ resource: 'ticket', action: 'read', scope: 'ORG', subjectUserId: '019c0000-0000-7000-8000-000000000002', tenantId: '019c0000-0000-7000-8000-000000000003', organizationIds: ['019c0000-0000-7000-8000-000000000004'] }],
     theme: 'light', menus: [{ id: '019c0000-0000-7000-8000-000000000007', type: 'MENU', title: 'Ticket overview' }], signal: signal.signal,
     onNotify: (...args) => notifications.push(args), onNavigate() {},
   }
@@ -81,10 +80,10 @@ function response(body, status = 200) { return new Response(JSON.stringify(body)
 function delayedResponse(promise) { return new Response(new ReadableStream({ async pull(controller) { const value = await promise; try { controller.enqueue(new TextEncoder().encode(JSON.stringify(value))); controller.close() } catch {} } })) }
 const settle = () => new Promise(resolve => setImmediate(resolve))
 
-test('MicroProps 2.0 displays tenant, organization, roles, operations and independent grants', async () => {
+test('MicroProps 2.0 displays tenant, organization, roles and operation permissions', async () => {
   const t = setup(); await t.lifecycle.mount({ container: t.wrapper, platform: t.props })
   const output = t.find('#mf-jq-context').innerHTML
-  for (const value of ['Alpha', 'Organization A', 'Viewer', 'ticket:read', 'ORG', '019c0000-0000-7000-8000-000000000004', 'Ticket overview']) assert.ok(output.includes(value), value)
+  for (const value of ['Alpha', 'Organization A', 'Viewer', 'ticket:read', 'Ticket overview']) assert.ok(output.includes(value), value)
   t.click('#mf-jq-btn-notify'); assert.deepEqual(t.notifications[0], ['来自 jQuery 遗留系统的消息', 'info'])
   t.change('#mf-jq-search', '数据库')
   const filtered = t.find('#mf-jq-tbody').innerHTML
@@ -113,7 +112,7 @@ test('organization changes reject delayed JSON and replace independent permissio
   const pending = t.click('#mf-jq-btn-menus'), json = deferred()
   t.requests[0].resolve(delayedResponse(json.promise)); await settle()
   await t.lifecycle.update({ platform: { ...t.props, contextVersion: 'context-b', contextEpoch: 2,
-    organization: { id: '019c0000-0000-7000-8000-000000000005', name: 'Organization B', path: '/b' }, roles: [], permissions: [], dataGrants: [], menus: [] } })
+    organization: { id: '019c0000-0000-7000-8000-000000000005', name: 'Organization B', path: '/b' }, roles: [], permissions: [], menus: [] } })
   json.resolve({ menus: [{ title: 'old organization' }] }); await pending
   assert.equal(t.find('#mf-jq-menu-list').innerHTML, '')
   const output = t.find('#mf-jq-context').innerHTML
@@ -165,7 +164,7 @@ test('display updates preserve pending reads while same-hash grant replacement c
   t.requests[0].resolve(response({ menus: [{ title: 'same authorization' }] })); await display
   assert.ok(t.find('#mf-jq-menu-list').innerHTML.includes('same authorization'))
   const old = t.click('#mf-jq-btn-menus')
-  await t.lifecycle.update({ platform: { ...t.props, theme: 'dark', permissions: [], dataGrants: [] } })
+  await t.lifecycle.update({ platform: { ...t.props, theme: 'dark', permissions: [] } })
   assert.equal(t.requests[1].options.signal.aborted, true)
   t.requests[1].resolve(response({ menus: [{ title: 'removed authorization' }] })); await old
   assert.equal(t.find('#mf-jq-menu-list').innerHTML, '')
@@ -189,7 +188,7 @@ test('qiankun final export scopes mounting and forwards authorization updates wi
   assert.equal(t.find('#mf-jq-tbody').innerHTML, rows)
   assert.ok(t.find('.mf-jq-route').innerHTML.includes('/other'))
   const pending = t.click('#mf-jq-btn-menus')
-  await t.qiankun.update({ platform: { ...t.props, contextEpoch: 2, token: 'renewed-token', permissions: [], dataGrants: [] } })
+  await t.qiankun.update({ platform: { ...t.props, contextEpoch: 2, token: 'renewed-token', permissions: [] } })
   assert.equal(t.requests[0].options.signal.aborted, true)
   t.requests[0].resolve(response({ menus: [{ title: 'stale authorization' }] })); await pending
   assert.equal(t.find('#mf-jq-menu-list').innerHTML, '')

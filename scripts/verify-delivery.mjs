@@ -115,7 +115,7 @@ export async function exerciseLifecycle(application, scripts, directory) {
       basePath: `/micro/${application.appCode}`, routePath: `/micro/${application.appCode}`, theme: 'light',
       user: { id: '019a0b00-0000-7000-8000-000000000001', username: 'test', displayName: 'Test' },
       tenant: { id: '019a0b00-0000-7000-8000-000000000002', code: 'test', name: 'Test' },
-      organization: { id: '019a0b00-0000-7000-8000-000000000003', name: 'Test', path: '/test' }, organizationScopeIds: [], roles: [], permissions: [], dataGrants: [], menus: [],
+      organization: { id: '019a0b00-0000-7000-8000-000000000003', name: 'Test', path: '/test' }, organizationScopeIds: [], roles: [], permissions: [], menus: [],
       signal: new AbortController().signal, onNavigate() {}, onNotify() {},
     }
     await lifecycle.bootstrap({})

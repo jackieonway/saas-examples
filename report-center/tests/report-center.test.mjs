@@ -45,7 +45,7 @@ function fixture() {
     appCode: 'report-center', basePath: '/micro/report-center', routePath: '/micro/report-center',
     token: 'application-token', user: { id: '019c0000-0000-7000-8000-000000000002', username: 'alice', displayName: 'Alice' },
     tenant: { id: '019c0000-0000-7000-8000-000000000003', code: 'tenant', name: '租户' }, organization: { id: '019c0000-0000-7000-8000-000000000004', name: '组织一', path: '/org' },
-    roles: [{ id: '019c0000-0000-7000-8000-000000000006', code: 'reader', name: '读者' }], permissions: [], dataGrants: [], menus: [],
+    roles: [{ id: '019c0000-0000-7000-8000-000000000006', code: 'reader', name: '读者' }], permissions: [], menus: [],
     organizationScopeIds: [], theme: 'light', signal: new window.AbortController().signal,
     onNavigate: path => calls.push(['navigate', path]), onNotify: (...args) => calls.push(['notify', ...args]), ...changes,
   })
@@ -177,7 +177,7 @@ test('revocation, earliest expiry and invalid updates clear the authorized view 
   } finally { await f.close() }
 })
 
-test('same-epoch permission and data-grant changes discard previously loaded role data', async () => {
+test('same-epoch permission changes discard previously loaded role data', async () => {
   const f = fixture()
   try {
     f.window.fetch = async () => ({ ok: true, status: 200, json: async () => ({
@@ -188,8 +188,7 @@ test('same-epoch permission and data-grant changes discard previously loaded rol
     await until(() => f.button('请求当前用户角色'))
     f.button('请求当前用户角色').click()
     await until(() => f.text().includes('旧授权角色数据'))
-    await f.lifecycle.update({ platform: { ...context, permissions: ['report:limited'],
-      dataGrants: [{ resource: 'reports', action: 'read', scope: 'ORG', subjectUserId: '019c0000-0000-7000-8000-000000000002', tenantId: '019c0000-0000-7000-8000-000000000003', organizationIds: ['019c0000-0000-7000-8000-000000000004'] }] } })
+    await f.lifecycle.update({ platform: { ...context, permissions: ['report:limited'] } })
     await until(() => !f.text().includes('旧授权角色数据'))
     assert.deepEqual(f.errors, [])
   } finally { await f.close() }

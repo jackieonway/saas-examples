@@ -90,7 +90,7 @@ try {
       basePath: '/micro/websocket-chat', routePath: '/micro/websocket-chat', theme: 'light',
       user: { id: '019c0000-0000-7000-8000-000000000002', username: 'alice', displayName: 'Alice' }, tenant: { id: '019c0000-0000-7000-8000-000000000003', code: 'tenant', name: 'Tenant' },
       organization: { id: '019c0000-0000-7000-8000-000000000004', name: 'Organization', path: '/org' }, organizationScopeIds: ['019c0000-0000-7000-8000-000000000004'],
-      roles: [], permissions: [], dataGrants: [], menus: [], signal: controller.signal, onNavigate() {}, onNotify() {},
+      roles: [], permissions: [], menus: [], signal: controller.signal, onNavigate() {}, onNotify() {},
     };
     const root = document.querySelector('#root');
     const container = document.createElement('div');

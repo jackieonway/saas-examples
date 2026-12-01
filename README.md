@@ -46,7 +46,7 @@ await application.update({ platform: nextMicroProps })
 await application.unmount()
 ```
 
-这里的 `microProps` 和 `nextMicroProps` 由真实宿主生成，包含应用令牌、用户、租户、组织、权限、数据授权、菜单、路由、主题、期限、`contextEpoch`、`signal` 和平台回调。示例不提供伪造平台授权的启动方式。上下文取消与应用卸载必须由宿主执行，以终止旧身份的请求和视图；qiankun 在可信同页环境中运行。
+这里的 `microProps` 和 `nextMicroProps` 由真实宿主生成，包含应用令牌、用户、租户、组织、权限、菜单、路由、主题、期限、`contextEpoch`、`signal` 和平台回调。示例不提供伪造平台授权的启动方式。上下文取消与应用卸载必须由宿主执行，以终止旧身份的请求和视图；qiankun 在可信同页环境中运行。
 
 Vue/jQuery、报表中心的 `/api/external/*` 请求发送到浏览器当前平台来源。跨域 HTML 入口的静态 CORS 不会自动代理业务 API。聊天使用单独公开 endpoint；标准 OIDC RP 使用自己的 HTTPS 来源和会话，具体要求见其文档。
 

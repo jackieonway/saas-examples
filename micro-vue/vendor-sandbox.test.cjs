@@ -44,7 +44,7 @@ function props(sdkVersion) {
     user: { id: '019c0000-0000-7000-8000-000000000002', username: 'admin', displayName: 'Admin' },
     tenant: { id: '019c0000-0000-7000-8000-000000000003', code: 'alpha', name: 'Alpha' },
     organization: { id: '019c0000-0000-7000-8000-000000000004', name: 'Organization A', path: '/a' },
-    roles: [{ id: '019c0000-0000-7000-8000-000000000006', name: 'Viewer', code: 'viewer' }], permissions: ['ticket:read'], dataGrants: [],
+    roles: [{ id: '019c0000-0000-7000-8000-000000000006', name: 'Viewer', code: 'viewer' }], permissions: ['ticket:read'],
     menus: [], theme: 'light', signal: new AbortController().signal, onNotify() {}, onNavigate() {},
   }
 }

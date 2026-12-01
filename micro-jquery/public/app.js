@@ -4,7 +4,7 @@
  *
  * app.js 只创建应用内部视图，qiankun-entry.js 最终公开
  * bootstrap/mount/update/unmount；授权上下文只从 props.platform 取得。
- *   MicroProps 2.0 包含应用 token、租户、组织、角色、操作权限、独立 dataGrants、
+ *   MicroProps 2.0 包含应用 token、租户、组织、角色、操作权限、
  *   contextVersion/contextEpoch、两个到期时间和宿主 AbortSignal；详见接入文档。
  *
  * 实现说明:
@@ -323,11 +323,6 @@
       '<div class="mf-jq-card-title">角色与操作权限</div>' +
       '<p class="mf-jq-note">' + (available ? esc((p.roles || []).map(function (r) { return r.name + ' (' + r.code + ')' }).join('、') || '没有应用角色') : '上下文已失效，等待宿主更新') + '</p>' +
       '<p class="mf-jq-note">' + (available ? esc((p.permissions || []).join('、') || '没有操作权限') : '') + '</p>' +
-      '<div class="mf-jq-card-title">独立数据授权</div>' +
-      '<ul class="mf-jq-kv">' + (available ? (p.dataGrants || []).map(function (g) {
-        return '<li><b>' + esc(g.resource + ':' + g.action + ' · ' + g.scope) + '</b><br>用户 ' + esc(g.subjectUserId) + ' · 租户 ' + esc(g.tenantId) + ' · 组织 ' + esc((g.organizationIds || []).join(', ')) + '</li>'
-      }).join('') : '') + '</ul>' +
-      '<p class="mf-jq-note">没有显式数据授权时默认拒绝。业务后端必须同时校验操作权限和资源对应的数据范围。</p>' +
       '<ul class="mf-jq-menu-list">' + (available ? renderMenuFlat(p.menus, 0) : '') + '</ul>'
     var button = find('#mf-jq-btn-menus')
     if (button) button.disabled = !available

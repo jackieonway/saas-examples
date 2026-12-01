@@ -323,15 +323,6 @@ function OverviewView({
           ))}
           {props.roles.length === 0 && <span className="text-xs text-muted-foreground">当前组织没有可用角色</span>}
         </div>
-        <p className="mb-2 text-xs font-medium">独立数据授权</p>
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          {props.dataGrants.map((grant, index) => (
-            <Badge key={`${grant.resource}:${grant.action}:${grant.scope}:${index}`} variant="outline">
-              {grant.resource}:{grant.action} · {grant.scope}
-            </Badge>
-          ))}
-          {props.dataGrants.length === 0 && <span className="text-xs text-muted-foreground">未授予业务数据访问范围</span>}
-        </div>
         {rolesState.fired && (
           <p className="mb-3 text-xs text-muted-foreground">
             HTTP{" "}

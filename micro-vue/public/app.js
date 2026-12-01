@@ -3,7 +3,7 @@
  *
  * app.js 只创建应用内部视图，qiankun-entry.js 最终公开
  * bootstrap/mount/update/unmount；授权上下文只从 props.platform 取得。
- *   MicroProps 2.0 包含应用 token、租户、组织、角色、操作权限、独立 dataGrants、
+ *   MicroProps 2.0 包含应用 token、租户、组织、角色、操作权限、
  *   contextVersion/contextEpoch、两个到期时间和宿主 AbortSignal；详见接入文档。
  *
  * 视图: props.routePath === '/micro/vue-workshop/security' → 「权限与沙箱」, 否则「总览」。
@@ -65,7 +65,6 @@
         organization: {},
         roles: [],
         permissions: [],
-        dataGrants: [],
         menus: [],
         contextAvailable: false,
         menusCount: null,
@@ -99,7 +98,6 @@
     s.organization = props.organization || {}
     s.roles = Array.isArray(props.roles) ? props.roles : []
     s.permissions = Array.isArray(props.permissions) ? props.permissions : []
-    s.dataGrants = Array.isArray(props.dataGrants) ? props.dataGrants : []
     s.menus = Array.isArray(props.menus) ? props.menus : []
     s.contextAvailable = contextUsable()
     s.menusCount = Array.isArray(props.menus) ? props.menus.length : null
@@ -433,14 +431,6 @@
           h('div', { class: 'mf-vue-card-title' }, '当前用户的角色与操作权限'),
           h('p', { class: 'mf-vue-note' }, this.p.contextAvailable ? this.p.roles.map(function (role) { return role.name + ' (' + role.code + ')' }).join('、') || '没有应用角色' : '上下文已失效'),
           h('p', { class: 'mf-vue-note' }, this.p.contextAvailable ? this.p.permissions.join('、') || '没有操作权限' : ''),
-          h('div', { class: 'mf-vue-card-title' }, '独立数据授权'),
-          h('ul', { class: 'mf-vue-role-list' }, this.p.contextAvailable ? this.p.dataGrants.map(function (grant) {
-            return h('li', { key: grant.resource + ':' + grant.action }, [
-              h('b', null, grant.resource + ':' + grant.action + ' · ' + grant.scope),
-              h('span', { class: 'mf-vue-muted' }, '用户 ' + grant.subjectUserId + ' · 租户 ' + grant.tenantId + ' · 组织 ' + (grant.organizationIds || []).join(', ')),
-            ])
-          }) : []),
-          h('p', { class: 'mf-vue-note' }, '没有显式数据授权时默认拒绝。业务后端必须同时校验操作权限和资源对应的数据范围。'),
           this.p.contextAvailable ? h(MenuTree, { nodes: this.p.menus, depth: 0 }) : null,
         ]))
 

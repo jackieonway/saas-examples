@@ -46,7 +46,7 @@ export function createQiankunAdapter(view, selector = '#report-center-root') {
         !Number.isSafeInteger(value.contextEpoch) || value.contextEpoch < 1 ||
         !value.signal || typeof value.signal.addEventListener !== 'function' || value.signal.aborted ||
         !value.user?.id || !value.tenant?.id || !value.organization?.id ||
-        !Array.isArray(value.roles) || !Array.isArray(value.permissions) || !Array.isArray(value.dataGrants) ||
+        !Array.isArray(value.roles) || !Array.isArray(value.permissions) ||
         !Array.isArray(value.menus) || typeof value.onNavigate !== 'function' || typeof value.onNotify !== 'function' ||
         authorizationContextSignature(value) === null ||
         Date.parse(value.expiresAt) <= Date.now() || !Number.isFinite(Date.parse(value.expiresAt)) ||
